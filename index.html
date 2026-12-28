@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -812,7 +811,16 @@
         import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'umar-electronics-shop';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const firebaseConfig = {
+  apiKey: "AIzaSyBSLrdkhvVuQX1Elqczz4Co-lkA6kfHg0c",
+  authDomain: "umar-electronics-43c03.firebaseapp.com",
+  projectId: "umar-electronics-43c03",
+  storageBucket: "umar-electronics-43c03.firebasestorage.app",
+  messagingSenderId: "329539477051",
+  appId: "1:329539477051:web:5b3f4b4aa5defff990c61e",
+  measurementId: "G-EL59QT4CNN"
+};
+
 
         let db = null;
         let auth = null;
@@ -2039,4 +2047,3 @@
     </script>
 </body>
 </html>
-```
