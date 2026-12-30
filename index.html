@@ -65,7 +65,7 @@
                         <input type="password" id="login-password" required placeholder="••••••••" class="w-full pl-10 pr-3 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
                     </div>
                 </div>
-                <p id="login-error" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2 text-center"></p>
+                <p id="login-error" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2 text-center break-words"></p>
                 <button type="submit" id="login-btn" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-xl shadow-md transition active:scale-95 flex items-center justify-center space-x-2">
                     <i class="fa-solid fa-right-to-bracket"></i>
                     <span>लॉगिन करें</span>
@@ -140,7 +140,6 @@
 
         <!-- ==================== TAB 1: DASHBOARD ==================== -->
         <section id="tab-dashboard" class="tab-content active space-y-4">
-            <!-- Top Two Large Action Buttons -->
             <div class="grid grid-cols-2 gap-3">
                 <button type="button" onclick="switchTab('sell')" class="bg-emerald-600 hover:bg-emerald-700 text-white p-4 rounded-2xl shadow-sm flex items-center justify-between transition active:scale-95">
                     <div class="text-left">
@@ -162,7 +161,6 @@
                 </button>
             </div>
 
-            <!-- Prominent Red Card: Total Supplier Dues -->
             <div onclick="switchTab('suppliers')" class="cursor-pointer bg-gradient-to-r from-red-500 to-rose-600 text-white p-4 rounded-2xl shadow-sm flex items-center justify-between transition active:scale-[0.99]">
                 <div>
                     <p class="text-xs font-semibold text-rose-100 flex items-center space-x-1.5">
@@ -177,7 +175,6 @@
                 </div>
             </div>
 
-            <!-- Metric Cards Grid -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
                     <div class="flex items-center justify-between mb-1.5">
@@ -216,7 +213,6 @@
                 </div>
             </div>
 
-            <!-- Low Stock Alert List -->
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
                 <div class="flex items-center justify-between mb-3">
                     <h2 class="text-sm font-bold text-gray-800 flex items-center space-x-2">
@@ -230,7 +226,6 @@
                 </div>
             </div>
 
-            <!-- Sync & Backup Info Card -->
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex flex-wrap gap-2 items-center justify-between">
                 <div>
                     <h3 class="text-xs font-bold text-gray-800">Multi-Device Cloud Sync &amp; Local Backup</h3>
@@ -260,7 +255,6 @@
                     </button>
                 </div>
 
-                <!-- Prominent Billing Search Bar -->
                 <div class="relative">
                     <div class="flex space-x-2">
                         <div class="relative flex-1">
@@ -271,12 +265,10 @@
                             <i class="fa-solid fa-qrcode"></i>
                         </button>
                     </div>
-                    <!-- Live Dropdown with Rate & Stock -->
                     <div id="sell-suggestions" class="hidden mt-1.5 max-h-72 overflow-y-auto border border-emerald-300 rounded-xl divide-y divide-gray-100 bg-white shadow-lg"></div>
                 </div>
             </div>
 
-            <!-- Cart Card -->
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 space-y-3">
                 <div class="flex items-center justify-between">
                     <h3 class="text-sm font-bold text-gray-800 flex items-center space-x-2">
@@ -305,7 +297,6 @@
                 </div>
             </div>
 
-            <!-- Customer Details & Complete Sale (WITH CONTACT PICKER BUTTON) -->
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 space-y-3">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                     <h3 class="text-sm font-bold text-gray-800 flex items-center space-x-2">
@@ -350,7 +341,6 @@
                     </button>
                 </div>
 
-                <!-- Prominent Stock Search Bar + Barcode Scan -->
                 <div class="flex space-x-2">
                     <div class="relative flex-1">
                         <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-indigo-500 text-sm"></i>
@@ -362,7 +352,6 @@
                     </button>
                 </div>
 
-                <!-- Responsive Product Cards Grid -->
                 <div id="inventory-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                 <div id="inv-empty" class="text-center py-8 text-gray-400 text-sm hidden">
                     <i class="fa-solid fa-box-open text-3xl mb-2 text-gray-300"></i>
@@ -387,7 +376,6 @@
                     </button>
                 </div>
 
-                <!-- Summary Strip -->
                 <div class="grid grid-cols-3 gap-2">
                     <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-2.5 text-center">
                         <p class="text-[10px] font-bold text-indigo-600">कुल खरीद</p>
@@ -403,7 +391,6 @@
                     </div>
                 </div>
 
-                <!-- Prominent Supplier Search Bar -->
                 <div class="relative">
                     <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-indigo-500 text-sm"></i>
                     <input type="text" id="sup-search" oninput="renderSuppliers()" placeholder="महाजन का नाम या मोबाइल नंबर से खोजें..." class="w-full pl-9 pr-3 py-2.5 bg-indigo-50/40 border border-indigo-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:bg-white outline-none">
@@ -430,7 +417,6 @@
                     </button>
                 </div>
 
-                <!-- Sub-tabs -->
                 <div class="grid grid-cols-3 gap-1.5 bg-gray-100 p-1 rounded-xl">
                     <button type="button" onclick="setHistoryFilter('SALE')" id="hfilter-SALE" class="py-2 rounded-lg text-xs font-bold bg-white text-indigo-600 shadow-sm transition">
                         बिक्री (Sales)
@@ -491,9 +477,8 @@
             </div>
 
             <form onsubmit="saveProduct(event)" class="space-y-3">
-                <input type="hidden" id="prod-mode" value="add"><!-- 'add', 'restock', 'edit' -->
+                <input type="hidden" id="prod-mode" value="add">
 
-                <!-- VERY TOP: PROMINENT BLUE-BORDERED LIVE PRODUCT SEARCH BOX -->
                 <div id="stockin-top-search-wrap" class="bg-blue-50 border-2 border-blue-500 rounded-xl p-3 space-y-1.5 shadow-sm">
                     <label for="stockin-quick-search" class="block text-xs font-extrabold text-blue-900 flex items-center space-x-1.5">
                         <i class="fa-solid fa-magnifying-glass text-blue-600"></i>
@@ -511,18 +496,15 @@
                             <i class="fa-solid fa-qrcode"></i>
                         </button>
                     </div>
-                    <!-- Live Dropdown Results -->
                     <div id="stockin-quick-results" class="hidden max-h-52 overflow-y-auto border border-blue-300 rounded-xl divide-y divide-gray-100 bg-white shadow-lg"></div>
                     <p class="text-[10px] text-blue-800 font-medium">पुराना सामान चुनने पर बारकोड, नाम, CP और SP अपने आप भर जाएँगे।</p>
                 </div>
 
-                <!-- Green Restock Info Banner -->
                 <div id="restock-info-banner" class="hidden bg-emerald-50 border border-emerald-300 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
                     <span class="font-bold text-emerald-800"><i class="fa-solid fa-circle-check mr-1"></i>Restock Mode • वर्तमान स्टॉक: <b id="restock-cur-stock">0</b></span>
                     <span class="text-emerald-700 font-semibold">CP ₹<b id="restock-cur-cp">0</b> | SP ₹<b id="restock-cur-sp">0</b></span>
                 </div>
 
-                <!-- Barcode Field (STRICTLY OPTIONAL) -->
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1">Barcode / कोड (वैकल्पिक / Optional)</label>
                     <div class="flex space-x-2">
@@ -533,19 +515,16 @@
                     </div>
                 </div>
 
-                <!-- Product Name -->
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1">प्रोडक्ट का नाम *</label>
                     <input type="text" id="prod-name" placeholder="जैसे: LED Bulb 9W" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500" required>
                 </div>
 
-                <!-- Category -->
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1">कैटेगरी (Category)</label>
                     <input type="text" id="prod-category" placeholder="जैसे: Electronics, Lighting, Wire" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
 
-                <!-- CP & SP -->
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
                         <label class="block text-xs font-bold text-gray-700 mb-1">खरीद मूल्य (CP ₹) *</label>
@@ -557,7 +536,6 @@
                     </div>
                 </div>
 
-                <!-- Qty & Low Stock Limit -->
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
                         <label id="prod-qty-label" class="block text-xs font-bold text-gray-700 mb-1">खरीद मात्रा (Qty Purchased) *</label>
@@ -569,14 +547,12 @@
                     </div>
                 </div>
 
-                <!-- Purchase Info & Live Searchable Mahajan Input -->
                 <div id="purchase-details-section" class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3 space-y-2.5">
                     <p class="text-xs font-extrabold text-indigo-900 flex items-center space-x-1.5">
                         <i class="fa-solid fa-truck-field"></i>
                         <span>कहाँ से आया और पेमेंट विवरण (Purchase Info)</span>
                     </p>
 
-                    <!-- Live Searchable Mahajan Input -->
                     <div class="relative">
                         <label class="block text-[11px] font-bold text-gray-700 mb-1">महाजन / सप्लायर खोजें या नया नाम लिखें</label>
                         <input type="hidden" id="purch-supplier-id" value="">
@@ -588,7 +564,6 @@
                             </button>
                         </div>
                         <div id="mahajan-autocomplete-results" class="hidden mt-1 max-h-44 overflow-y-auto border border-indigo-300 rounded-xl divide-y divide-gray-100 bg-white shadow-lg"></div>
-                        <!-- Inline New Mahajan Phone + Contact Picker Button -->
                         <div id="new-mahajan-phone-wrap" class="hidden mt-2">
                             <div class="flex space-x-2">
                                 <input type="tel" id="inline-sup-phone" maxlength="10" inputmode="numeric" placeholder="नए महाजन का नंबर (10 अंक)" class="flex-1 px-3 py-2 bg-white border border-indigo-300 rounded-lg text-xs outline-none">
@@ -600,7 +575,6 @@
                         </div>
                     </div>
 
-                    <!-- Purchase Cost & Payment Mode -->
                     <div class="grid grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[11px] font-bold text-gray-700 mb-1">कुल खरीद बिल (Total ₹)</label>
@@ -664,7 +638,7 @@
         </div>
     </div>
 
-    <!-- ==================== ADD SUPPLIER MODAL (WITH CONTACT PICKER) ==================== -->
+    <!-- ==================== ADD SUPPLIER MODAL ==================== -->
     <div id="supplier-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl">
             <div class="flex items-center justify-between mb-3">
@@ -842,7 +816,7 @@
         </div>
     </div>
 
-    <!-- ==================== APP SCRIPT (STRICTLY INSIDE <script> TAGS) ==================== -->
+    <!-- ==================== APP SCRIPT ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -864,7 +838,6 @@
         let currentUser = null;
         let isCloudActive = false;
 
-        // Exact localStorage keys preserved so NO existing data is lost
         let products = JSON.parse(localStorage.getItem('ue_products') || '[]');
         let transactions = JSON.parse(localStorage.getItem('ue_transactions') || '[]');
         let suppliers = JSON.parse(localStorage.getItem('ue_suppliers') || '[]');
@@ -911,7 +884,7 @@
             }
         }
 
-        // --- LOGIN / LOGOUT HANDLERS ---
+        // --- LOGIN / LOGOUT HANDLERS (असली एरर दिखाने के लिए अपडेट किया गया) ---
         window.handleLogin = async function(e) {
             e.preventDefault();
             const email = document.getElementById('login-email').value.trim();
@@ -924,11 +897,17 @@
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>जाँच हो रही है...</span>';
 
             try {
+                if (!auth) {
+                    throw new Error("Firebase Auth अभी लोड नहीं हुआ है। इंटरनेट या config जाँचें।");
+                }
                 await signInWithEmailAndPassword(auth, email, password);
                 showToast('सफलतापूर्वक लॉगिन हो गया!');
             } catch (err) {
-                console.error(err);
-                errEl.textContent = 'ईमेल या पासवर्ड गलत है! कृपया दोबारा जाँचें।';
+                console.error("Login Error:", err);
+                const errCode = err.code || 'NO_CODE';
+                const errMsg = err.message || String(err);
+                alert("Login Error: " + errCode + "\n" + errMsg);
+                errEl.textContent = `त्रुटि (${errCode}): ${errMsg}`;
                 errEl.classList.remove('hidden');
             } finally {
                 btn.disabled = false;
@@ -946,7 +925,6 @@
             }
         };
 
-        // Firebase Init with Auth State Gate
         async function initFirebase() {
             const headerName = document.getElementById('header-shop-name');
             if (headerName) headerName.textContent = shopSettings.shopName;
@@ -973,6 +951,7 @@
                 });
             } catch (err) {
                 console.warn("Firebase init error:", err);
+                alert("Firebase Init Error: " + err.message);
                 setSyncStatus('offline', 'Offline Mode', 'कनेक्शन में समस्या आई।');
             }
         }
@@ -1036,7 +1015,6 @@
             renderCart();
         }
 
-        // --- Toast & Audio Beep ---
         let toastTimer;
         window.showToast = function(msg, type = 'success') {
             const toast = document.getElementById('toast');
@@ -1076,7 +1054,6 @@
             } catch (e) {}
         }
 
-        // --- Navigation ---
         window.switchTab = function(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.getElementById('tab-' + tabId).classList.add('active');
@@ -1101,7 +1078,6 @@
             refreshAllUI();
         };
 
-        // --- Dashboard ---
         function renderDashboard() {
             const todayStr = new Date().toLocaleDateString('en-CA');
             let totalSales = 0, todaySales = 0, todaySalesCount = 0;
@@ -1163,7 +1139,6 @@
             }
         }
 
-        // --- Billing Search & Cart ---
         window.renderSellSuggestions = function(query) {
             const box = document.getElementById('sell-suggestions');
             const q = (query || '').toLowerCase().trim();
@@ -1343,7 +1318,6 @@
             }
         };
 
-        // --- Receipt Modal ---
         function formatReceiptText(tx) {
             const dt = new Date(tx.timestamp);
             const lines = [
@@ -1383,7 +1357,6 @@
         window.copyReceiptText = () => copyTextValue(currentReceiptText, 'बिल कॉपी हो गया!');
         window.openReceiptByTxId = (txId) => { const tx = transactions.find(t => t.id === txId); if (tx) openReceiptModal(tx); };
 
-        // --- Inventory Cards ---
         window.renderInventory = function() {
             const grid = document.getElementById('inventory-cards');
             const empty = document.getElementById('inv-empty');
@@ -1424,7 +1397,6 @@
             }).join('');
         };
 
-        // --- STOCK-IN MODAL & TOP SEARCH ---
         window.openAddProductModal = function() {
             document.getElementById('product-modal-title').textContent = 'नया सामान / खरीद (Stock-In)';
             document.getElementById('prod-mode').value = 'add';
@@ -1551,7 +1523,6 @@
             if (p) selectStockInProduct(p.barcode);
         };
 
-        // --- Live Searchable Mahajan Autocomplete in Stock-In ---
         window.clearMahajanInput = function() {
             document.getElementById('purch-supplier-id').value = '';
             document.getElementById('purch-supplier-search').value = '';
@@ -1645,7 +1616,6 @@
 
             if (!name) return showToast('कृपया प्रोडक्ट का नाम लिखें!', 'error');
 
-            // Auto-generate internal code if Barcode is left blank (Optional)
             if (!barcode) {
                 barcode = 'NO-BC-' + Date.now();
             }
@@ -1735,7 +1705,6 @@
             }
         };
 
-        // --- Suppliers Module ---
         window.openAddSupplierModal = () => {
             document.getElementById('sup-name').value = '';
             document.getElementById('sup-phone').value = '';
@@ -1878,7 +1847,6 @@
         };
         window.closeSupplierHistoryModal = () => document.getElementById('supplier-history-modal').classList.add('hidden');
 
-        // --- History ---
         window.setHistoryFilter = function(type) {
             historyFilter = type;
             ['SALE', 'PURCHASE', 'PAYMENT'].forEach(t => {
@@ -1913,7 +1881,6 @@
             }
         }
 
-        // --- Settings ---
         window.openSettingsModal = () => {
             document.getElementById('setting-shop-name').value = shopSettings.shopName;
             document.getElementById('setting-footer-msg').value = shopSettings.footerMsg;
@@ -1933,7 +1900,6 @@
             showToast('सेटिंग्स सेव हो गईं!');
         };
 
-        // --- Scanner ---
         window.startScanner = function(mode) {
             currentScannerMode = mode;
             document.getElementById('scanner-modal').classList.remove('hidden');
@@ -1962,7 +1928,6 @@
             }
         };
 
-        // --- Confirm & Delete ---
         function openConfirmModal(title, desc, cb) {
             document.getElementById('confirm-title').textContent = title;
             document.getElementById('confirm-desc').textContent = desc;
@@ -1987,7 +1952,6 @@
             showToast('लोकल डेटा रीसेट हो गया।');
         });
 
-        // --- CSV Export & JSON Backup/Restore ---
         window.openExportModal = () => document.getElementById('export-modal').classList.remove('hidden');
         window.closeExportModal = () => document.getElementById('export-modal').classList.add('hidden');
         function downloadFile(filename, content, type) {
@@ -2042,7 +2006,6 @@
             event.target.value = '';
         };
 
-        // --- WEB CONTACT PICKER API ---
         window.pickContact = async function(target) {
             if (!('contacts' in navigator && 'select' in navigator.contacts)) {
                 showToast('यह फीचर Android Chrome में HTTPS लिंक पर काम करता है—आप नंबर हाथ से भी लिख सकते हैं।', 'info');
@@ -2100,7 +2063,6 @@
             return d.innerHTML;
         }
 
-        // Start App
         initFirebase();
     </script>
     <script src="firebase-sync.js"></script>
