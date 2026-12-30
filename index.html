@@ -178,20 +178,20 @@
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
                     <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-xs font-semibold text-gray-500">Total Sales • बिक्री</span>
+                        <span class="text-xs font-semibold text-gray-500">आज की बिक्री • Today</span>
                         <span class="p-1.5 bg-blue-50 text-blue-600 rounded-lg"><i class="fa-solid fa-indian-rupee-sign"></i></span>
                     </div>
-                    <p id="stat-total-sales" class="text-xl sm:text-2xl font-extrabold text-gray-900">₹0</p>
-                    <p class="text-[11px] text-gray-500 mt-1">आज: <b id="stat-today-sales" class="text-blue-600">₹0</b> (<span id="stat-today-sales-count">0</span>)</p>
+                    <p id="stat-today-sales" class="text-xl sm:text-2xl font-extrabold text-gray-900">₹0</p>
+                    <p class="text-[11px] text-gray-500 mt-1">कुल: <b id="stat-total-sales" class="text-blue-600">₹0</b> (आज बिल: <span id="stat-today-sales-count">0</span>)</p>
                 </div>
 
                 <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
                     <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-xs font-semibold text-gray-500">Total Profit • मुनाफा</span>
+                        <span class="text-xs font-semibold text-gray-500">आज का मुनाफा • Today</span>
                         <span class="p-1.5 bg-emerald-50 text-emerald-600 rounded-lg"><i class="fa-solid fa-arrow-trend-up"></i></span>
                     </div>
-                    <p id="stat-total-profit" class="text-xl sm:text-2xl font-extrabold text-emerald-600">₹0</p>
-                    <p class="text-[11px] text-gray-500 mt-1">आज: <b id="stat-today-profit" class="text-emerald-600">₹0</b></p>
+                    <p id="stat-today-profit" class="text-xl sm:text-2xl font-extrabold text-emerald-600">₹0</p>
+                    <p class="text-[11px] text-gray-500 mt-1">कुल: <b id="stat-total-profit" class="text-emerald-600">₹0</b></p>
                 </div>
 
                 <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
@@ -378,7 +378,7 @@
 
                 <div class="grid grid-cols-3 gap-2">
                     <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-2.5 text-center">
-                        <p class="text-[10px] font-bold text-indigo-600">कुल खरीद</p>
+                        <p class="text-[10px] font-bold text-indigo-600">कुल खरीद / बाकी</p>
                         <p id="sup-total-billed" class="text-sm sm:text-base font-extrabold text-gray-900">₹0</p>
                     </div>
                     <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-2.5 text-center">
@@ -673,11 +673,11 @@
         </div>
     </div>
 
-    <!-- ==================== PAY SUPPLIER MODAL ==================== -->
+    <!-- ==================== PAY SUPPLIER MODAL (- MINUS DUE) ==================== -->
     <div id="pay-supplier-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl">
             <div class="flex items-center justify-between mb-3">
-                <h3 class="text-base font-extrabold text-gray-800">महाजन पेमेंट (Settle Due)</h3>
+                <h3 class="text-base font-extrabold text-gray-800">महाजन पेमेंट (बाकी घटाएँ)</h3>
                 <button type="button" onclick="closePaySupplierModal()" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <div class="bg-red-50 border border-red-100 rounded-xl p-3 mb-3">
@@ -708,7 +708,37 @@
                     <label class="block text-xs font-bold text-gray-600 mb-1">नोट (Optional)</label>
                     <input type="text" id="pay-note" placeholder="जैसे: अक्टूबर बिल का भुगतान" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-xl text-xs outline-none">
                 </div>
-                <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold">पेमेंट सेव करें</button>
+                <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold">पेमेंट सेव करें (-)</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ADD SUPPLIER DUE MODAL (+ ADD AMOUNT) ==================== -->
+    <div id="add-due-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base font-extrabold text-gray-800">बाकी रकम जोड़ें (+ Add Due)</h3>
+                <button type="button" onclick="closeAddDueModal()" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-3">
+                <p id="add-due-sup-name" class="text-sm font-bold text-gray-900">Supplier Name</p>
+                <p class="text-xs text-red-600 font-semibold">वर्तमान बाकी रकम (Current Due): ₹<span id="add-due-current">0</span></p>
+            </div>
+            <form onsubmit="submitAddSupplierDue(event)" class="space-y-3">
+                <input type="hidden" id="add-due-sup-id">
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">जोड़ने वाली रकम (Amount ₹) *</label>
+                    <input type="number" step="0.01" min="1" id="add-due-amount" placeholder="0" class="w-full px-3 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-base font-extrabold text-red-600 outline-none" required>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">तारीख (Date)</label>
+                    <input type="date" id="add-due-date" class="w-full px-2.5 py-2 bg-gray-50 border border-gray-300 rounded-xl text-xs outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">विवरण / कारण (Note)</label>
+                    <input type="text" id="add-due-note" placeholder="जैसे: पुराना बिल / अतिरिक्त उधार" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-xl text-xs outline-none">
+                </div>
+                <button type="submit" class="w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-bold">बाकी जोड़ें (+)</button>
             </form>
         </div>
     </div>
@@ -884,7 +914,7 @@
             }
         }
 
-        // --- LOGIN / LOGOUT HANDLERS (असली एरर दिखाने के लिए अपडेट किया गया) ---
+        // --- LOGIN / LOGOUT HANDLERS ---
         window.handleLogin = async function(e) {
             e.preventDefault();
             const email = document.getElementById('login-email').value.trim();
@@ -1732,6 +1762,23 @@
             showToast('नया महाजन जुड़ गया!');
         };
 
+        // --- DELETE SUPPLIER ---
+        window.confirmDeleteSupplier = function(supId, supName) {
+            openConfirmModal(
+                'महाजन हटाएँ?',
+                `"${supName}" का खाता सूची से हमेशा के लिए हट जाएगा।`,
+                async () => {
+                    suppliers = suppliers.filter(s => s.id !== supId);
+                    if (isCloudActive && db) {
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'suppliers', supId));
+                    }
+                    persistLocal();
+                    refreshAllUI();
+                    showToast('महाजन हटा दिया गया।');
+                }
+            );
+        };
+
         window.renderSuppliers = function() {
             const container = document.getElementById('suppliers-list');
             const empty = document.getElementById('sup-empty');
@@ -1757,34 +1804,102 @@
                 const paid = Number(s.totalPaid || 0);
                 const due = Math.max(0, billed - paid);
                 const sid = escapeHtml(s.id).replace(/'/g, "\\'");
+                const snameEsc = escapeHtml(s.name).replace(/'/g, "\\'");
                 const waText = encodeURIComponent(
                     `*${shopSettings.shopName} - महाजन हिसाब*\n` +
-                    `━━━━━━━━━━━━━━━━\nमहाजन: ${s.name}\nकुल खरीद: ₹${billed.toFixed(0)}\nकुल पेमेंट: ₹${paid.toFixed(0)}\n*बाकी रकम (Due): ₹${due.toFixed(0)}*\n━━━━━━━━━━━━━━━━\nधन्यवाद! 🙏`
+                    `━━━━━━━━━━━━━━━━\nमहाजन: ${s.name}\nकुल खरीद/बाकी: ₹${billed.toFixed(0)}\nकुल पेमेंट: ₹${paid.toFixed(0)}\n*बाकी रकम (Due): ₹${due.toFixed(0)}*\n━━━━━━━━━━━━━━━━\nधन्यवाद! 🙏`
                 );
                 const waUrl = (s.phone && s.phone.length === 10) ? `https://wa.me/91${s.phone}?text=${waText}` : `https://wa.me/?text=${waText}`;
                 return `
                     <div class="bg-white border ${due > 0 ? 'border-red-200' : 'border-emerald-200'} rounded-2xl p-3.5 shadow-sm space-y-2.5">
                         <div class="flex items-start justify-between gap-2">
-                            <div>
-                                <h3 class="text-sm font-extrabold text-gray-900">${escapeHtml(s.name)}</h3>
+                            <div class="min-w-0">
+                                <h3 class="text-sm font-extrabold text-gray-900 truncate">${escapeHtml(s.name)}</h3>
                                 <p class="text-[11px] text-gray-500">${s.phone ? escapeHtml(s.phone) : 'नंबर नहीं'}${s.address ? ' • ' + escapeHtml(s.address) : ''}</p>
                             </div>
-                            <span class="px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 ${due > 0 ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'}">
-                                ${due > 0 ? `बाकी ₹${due.toFixed(0)}` : 'साफ ✓'}
-                            </span>
+                            <div class="flex items-center space-x-1.5 shrink-0">
+                                <span class="px-2.5 py-1 rounded-xl text-xs font-bold ${due > 0 ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'}">
+                                    ${due > 0 ? `बाकी ₹${due.toFixed(0)}` : 'साफ ✓'}
+                                </span>
+                                <button type="button" onclick="confirmDeleteSupplier('${sid}', '${snameEsc}')" class="p-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg" title="महाजन हटाएँ">
+                                    <i class="fa-solid fa-trash text-xs"></i>
+                                </button>
+                            </div>
                         </div>
                         <div class="grid grid-cols-3 gap-2 text-center bg-gray-50 rounded-xl p-2 text-[11px]">
-                            <div><span class="text-gray-400 block">कुल माल</span><b class="text-gray-900">₹${billed.toFixed(0)}</b></div>
+                            <div><span class="text-gray-400 block">कुल माल/बाकी</span><b class="text-gray-900">₹${billed.toFixed(0)}</b></div>
                             <div><span class="text-gray-400 block">दिया गया</span><b class="text-emerald-700">₹${paid.toFixed(0)}</b></div>
                             <div><span class="text-gray-400 block">बाकी</span><b class="${due > 0 ? 'text-red-600' : 'text-emerald-700'}">₹${due.toFixed(0)}</b></div>
                         </div>
-                        <div class="grid grid-cols-3 gap-2">
-                            <button type="button" onclick="openPaySupplierModal('${sid}')" class="py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold">पेमेंट करें</button>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="openAddDueModal('${sid}')" class="py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold">+ बाकी जोड़ें</button>
+                            <button type="button" onclick="openPaySupplierModal('${sid}')" class="py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold">- पेमेंट करें</button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
                             <button type="button" onclick="openSupplierHistoryModal('${sid}')" class="py-2 bg-indigo-50 text-indigo-700 rounded-xl text-xs font-bold">हिसाब देखें</button>
                             <a href="${waUrl}" target="_blank" rel="noopener" class="py-2 bg-[#25D366] text-white rounded-xl text-xs font-bold text-center">WhatsApp</a>
                         </div>
                     </div>`;
             }).join('');
+        };
+
+        // --- OPEN/SUBMIT ADD DUE (+ AMOUNT) ---
+        window.openAddDueModal = function(supId) {
+            const s = suppliers.find(i => i.id === supId);
+            if (!s) return;
+            const due = Math.max(0, Number(s.totalBilled || 0) - Number(s.totalPaid || 0));
+            document.getElementById('add-due-sup-id').value = s.id;
+            document.getElementById('add-due-sup-name').textContent = s.name;
+            document.getElementById('add-due-current').textContent = due.toFixed(0);
+            document.getElementById('add-due-amount').value = '';
+            document.getElementById('add-due-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('add-due-note').value = '';
+            document.getElementById('add-due-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('add-due-amount').focus(), 100);
+        };
+        window.closeAddDueModal = () => document.getElementById('add-due-modal').classList.add('hidden');
+
+        window.submitAddSupplierDue = async function(e) {
+            e.preventDefault();
+            const supId = document.getElementById('add-due-sup-id').value;
+            const idx = suppliers.findIndex(i => i.id === supId);
+            if (idx === -1) return;
+            const amount = parseFloat(document.getElementById('add-due-amount').value) || 0;
+            const date = document.getElementById('add-due-date').value;
+            const note = document.getElementById('add-due-note').value.trim() || 'अतिरिक्त बाकी / उधार';
+
+            const updatedSup = { ...suppliers[idx], totalBilled: Number(suppliers[idx].totalBilled || 0) + amount };
+            const txObj = {
+                id: 'tx_' + Date.now(),
+                timestamp: date ? new Date(date + 'T12:00:00').toISOString() : new Date().toISOString(),
+                type: 'PURCHASE',
+                barcode: 'MANUAL-DUE',
+                name: note,
+                qty: 1,
+                price: amount,
+                total: amount,
+                paidAmount: 0,
+                dueAmount: amount,
+                paymentMode: 'CREDIT',
+                supplierId: supId,
+                supplierName: suppliers[idx].name,
+                profit: 0
+            };
+
+            if (isCloudActive && db) {
+                const { id, ...cleanSup } = updatedSup;
+                const { id: txId, ...cleanTx } = txObj;
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'suppliers', supId), cleanSup);
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'transactions'), cleanTx);
+            } else {
+                suppliers[idx] = updatedSup;
+                transactions.unshift(txObj);
+            }
+
+            persistLocal();
+            refreshAllUI();
+            closeAddDueModal();
+            showToast(`₹${amount} बाकी खाते में जुड़ गया!`);
         };
 
         window.openPaySupplierModal = function(supId) {
@@ -1840,7 +1955,7 @@
             const body = document.getElementById('sh-modal-body');
             if (combined.length === 0) body.innerHTML = '<p class="text-center text-gray-400 py-6">कोई रिकॉर्ड नहीं।</p>';
             else body.innerHTML = combined.map(it => {
-                if (it.kind === 'PURCHASE') return `<div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 flex justify-between"><div><p class="font-bold">${escapeHtml(it.name)} (Qty: ${it.qty})</p><p class="text-[10px] text-gray-500">${escapeHtml(it.paymentMode)} • Paid ₹${it.paidAmount || 0}</p></div><div class="text-right font-bold">₹${it.total}</div></div>`;
+                if (it.kind === 'PURCHASE') return `<div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 flex justify-between"><div><p class="font-bold">${escapeHtml(it.name)} (Qty: ${it.qty})</p><p class="text-[10px] text-gray-500">${escapeHtml(it.paymentMode)} • Paid ₹${it.paidAmount || 0}</p></div><div class="text-right font-bold text-red-600">+₹${it.total}</div></div>`;
                 return `<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 flex justify-between"><div><p class="font-bold text-emerald-800">पेमेंट (${escapeHtml(it.mode)})</p><p class="text-[10px] text-gray-500">${escapeHtml(it.date)} ${escapeHtml(it.note || '')}</p></div><p class="font-bold text-emerald-700">-₹${it.amount}</p></div>`;
             }).join('');
             document.getElementById('supplier-history-modal').classList.remove('hidden');
@@ -1868,7 +1983,7 @@
                 empty.classList.add('hidden');
                 tbody.innerHTML = list.map(t => `<tr class="hover:bg-gray-50"><td class="py-2 px-3 whitespace-nowrap text-[11px]">${new Date(t.timestamp).toLocaleDateString('en-IN')}<br>${escapeHtml(t.billId||'')}</td><td class="py-2 px-3 truncate max-w-[160px] font-medium">${escapeHtml(t.name)}</td><td class="py-2 px-3 text-right font-bold">₹${t.total}</td><td class="py-2 px-3 text-right text-emerald-700 font-bold">₹${t.profit||0}</td><td class="py-2 px-3 text-center"><button type="button" onclick="openReceiptByTxId('${escapeHtml(t.id).replace(/'/g,"\\'")}')" class="p-1.5 bg-[#25D366]/15 text-[#128C7E] rounded-lg"><i class="fa-brands fa-whatsapp"></i></button></td></tr>`).join('');
             } else if (historyFilter === 'PURCHASE') {
-                thead.innerHTML = `<tr class="bg-gray-50 border-y border-gray-200 text-xs font-semibold text-gray-500"><th class="py-2 px-3">Date</th><th class="py-2 px-3">Product</th><th class="py-2 px-3">Mahajan</th><th class="py-2 px-3 text-center">Mode</th><th class="py-2 px-3 text-right">Total/Due</th></tr>`;
+                thead.innerHTML = `<tr class="bg-gray-50 border-y border-gray-200 text-xs font-semibold text-gray-500"><th class="py-2 px-3">Date</th><th class="py-2 px-3">Product / Note</th><th class="py-2 px-3">Mahajan</th><th class="py-2 px-3 text-center">Mode</th><th class="py-2 px-3 text-right">Total/Due</th></tr>`;
                 const list = transactions.filter(t => t.type === 'PURCHASE');
                 if (list.length === 0) { tbody.innerHTML = ''; empty.classList.remove('hidden'); return; }
                 empty.classList.add('hidden');
@@ -1981,11 +2096,12 @@
             showToast('JSON बैकअप डाउनलोड हो गया!');
         };
 
-        window.importFullJSON = (event) => {
+        // --- FIXED: JSON Import अब सीधे Firebase क्लाउड पर भी डेटा अपलोड करता है ---
+        window.importFullJSON = async (event) => {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = (e) => {
+            reader.onload = async (e) => {
                 try {
                     const data = JSON.parse(e.target.result);
                     if (Array.isArray(data.ue_products)) products = data.ue_products;
@@ -1993,13 +2109,43 @@
                     if (Array.isArray(data.ue_suppliers)) suppliers = data.ue_suppliers;
                     if (Array.isArray(data.ue_supplier_payments)) supplierPayments = data.ue_supplier_payments;
                     if (data.ue_settings && typeof data.ue_settings === 'object') shopSettings = data.ue_settings;
+
                     persistLocal();
                     document.getElementById('header-shop-name').textContent = shopSettings.shopName;
                     refreshAllUI();
                     closeExportModal();
-                    showToast('पूरा डेटा सफलतापूर्वक रिस्टोर हो गया!');
+
+                    if (isCloudActive && db && currentUser) {
+                        showToast('डेटा क्लाउड (Firebase) पर अपलोड हो रहा है, कृपया प्रतीक्षा करें...', 'info');
+
+                        for (const p of products) {
+                            const { id, ...clean } = p;
+                            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', encodeURIComponent(p.barcode)), clean);
+                        }
+                        for (const s of suppliers) {
+                            const { id, ...clean } = s;
+                            const supId = id || ('sup_' + Date.now() + Math.random().toString(36).slice(2, 6));
+                            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'suppliers', supId), clean);
+                        }
+                        for (const t of transactions) {
+                            const { id, ...clean } = t;
+                            const txId = id || ('tx_' + Date.now() + Math.random().toString(36).slice(2, 6));
+                            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'transactions', txId), clean);
+                        }
+                        for (const pay of supplierPayments) {
+                            const { id, ...clean } = pay;
+                            const payId = id || ('pay_' + Date.now() + Math.random().toString(36).slice(2, 6));
+                            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'supplier_payments', payId), clean);
+                        }
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'shop_info'), shopSettings);
+
+                        showToast('पूरा डेटा क्लाउड (Firebase) पर सफलतापूर्वक सेव हो गया!');
+                    } else {
+                        showToast('डेटा फ़ोन में रिस्टोर हो गया! (क्लाउड सेव के लिए लॉगिन ज़रूरी है)', 'info');
+                    }
                 } catch (err) {
-                    showToast('अमान्य JSON फ़ाइल!', 'error');
+                    console.error(err);
+                    showToast('डेटा रिस्टोर करने में त्रुटि: ' + err.message, 'error');
                 }
             };
             reader.readAsText(file);
@@ -2065,6 +2211,5 @@
 
         initFirebase();
     </script>
-    <script src="firebase-sync.js"></script>
 </body>
 </html>
