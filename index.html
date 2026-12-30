@@ -39,6 +39,41 @@
 </head>
 <body class="text-gray-800 pb-24 md:pb-8">
 
+    <!-- ==================== LOGIN SCREEN OVERLAY ==================== -->
+    <div id="login-screen" class="fixed inset-0 z-[100] bg-gradient-to-br from-indigo-700 via-blue-700 to-indigo-900 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-5">
+            <div class="text-center space-y-2">
+                <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto shadow-inner">
+                    <i class="fa-solid fa-store text-3xl"></i>
+                </div>
+                <h2 class="text-xl font-extrabold text-gray-900">Umar Electronics</h2>
+                <p class="text-xs text-gray-500 font-medium">स्मार्ट दुकान में लॉगिन करें</p>
+            </div>
+
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">ईमेल ID (Email)</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input type="email" id="login-email" required placeholder="example@gmail.com" class="w-full pl-10 pr-3 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">पासवर्ड (Password)</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input type="password" id="login-password" required placeholder="••••••••" class="w-full pl-10 pr-3 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                    </div>
+                </div>
+                <p id="login-error" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2 text-center"></p>
+                <button type="submit" id="login-btn" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-xl shadow-md transition active:scale-95 flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>लॉगिन करें</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- ==================== HEADER ==================== -->
     <header class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-md sticky top-0 z-30">
         <div class="max-w-5xl mx-auto px-3.5 py-3 flex items-center justify-between gap-2">
@@ -48,7 +83,7 @@
                 </div>
                 <div class="min-w-0">
                     <div class="flex items-center space-x-2 flex-wrap">
-                        <h1 id="header-shop-name" class="text-sm sm:text-lg font-extrabold leading-tight truncate max-w-[165px] sm:max-w-xs">Umar Electronics / स्मार्ट दुकान</h1>
+                        <h1 id="header-shop-name" class="text-sm sm:text-lg font-extrabold leading-tight truncate max-w-[140px] sm:max-w-xs">Umar Electronics / स्मार्ट दुकान</h1>
                         <button type="button" onclick="retryCloudConnection()" id="sync-badge" title="Tap to retry cloud sync" class="inline-flex items-center space-x-1 bg-white/15 hover:bg-white/25 px-2 py-0.5 rounded-full text-[10px] font-bold border border-white/25 shrink-0 transition">
                             <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-amber-300 live-dot"></span>
                             <span id="sync-text">Connecting...</span>
@@ -65,6 +100,9 @@
                     <i class="fa-solid fa-file-excel text-green-300"></i>
                     <span class="hidden sm:inline">Excel / CSV</span>
                     <span class="sm:hidden">CSV</span>
+                </button>
+                <button type="button" onclick="handleLogout()" class="bg-red-500/80 hover:bg-red-600 transition p-2 rounded-xl text-xs border border-red-400/50" title="लॉगआउट (Logout)">
+                    <i class="fa-solid fa-right-from-bracket"></i>
                 </button>
             </div>
         </div>
@@ -93,7 +131,7 @@
         </nav>
 
         <!-- Custom Toast Notification -->
-        <div id="toast" class="fixed top-16 left-1/2 transform -translate-x-1/2 z-[80] hidden transition-all duration-300 max-w-sm w-[92%]">
+        <div id="toast" class="fixed top-16 left-1/2 transform -translate-x-1/2 z-[110] hidden transition-all duration-300 max-w-sm w-[92%]">
             <div id="toast-content" class="px-4 py-3 rounded-xl shadow-lg text-sm font-semibold flex items-center space-x-2 text-white bg-gray-900">
                 <i id="toast-icon" class="fa-solid fa-circle-info"></i>
                 <span id="toast-msg">Message</span>
@@ -807,20 +845,19 @@
     <!-- ==================== APP SCRIPT (STRICTLY INSIDE <script> TAGS) ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'umar-electronics-shop';
         const firebaseConfig = {
-  apiKey: "AIzaSyBSLrdkhvVuQX1Elqczz4Co-lkA6kfHg0c",
-  authDomain: "umar-electronics-43c03.firebaseapp.com",
-  projectId: "umar-electronics-43c03",
-  storageBucket: "umar-electronics-43c03.firebasestorage.app",
-  messagingSenderId: "329539477051",
-  appId: "1:329539477051:web:5b3f4b4aa5defff990c61e",
-  measurementId: "G-EL59QT4CNN"
-};
-
+            apiKey: "AIzaSyBSLrdkhvVuQX1Elqczz4Co-lkA6kfHg0c",
+            authDomain: "umar-electronics-43c03.firebaseapp.com",
+            projectId: "umar-electronics-43c03",
+            storageBucket: "umar-electronics-43c03.firebasestorage.app",
+            messagingSenderId: "329539477051",
+            appId: "1:329539477051:web:5b3f4b4aa5defff990c61e",
+            measurementId: "G-EL59QT4CNN"
+        };
 
         let db = null;
         let auth = null;
@@ -874,48 +911,69 @@
             }
         }
 
-        // Safe Firebase Init with 5-second Offline Fallback
+        // --- LOGIN / LOGOUT HANDLERS ---
+        window.handleLogin = async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            const errEl = document.getElementById('login-error');
+            const btn = document.getElementById('login-btn');
+
+            errEl.classList.add('hidden');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>जाँच हो रही है...</span>';
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                showToast('सफलतापूर्वक लॉगिन हो गया!');
+            } catch (err) {
+                console.error(err);
+                errEl.textContent = 'ईमेल या पासवर्ड गलत है! कृपया दोबारा जाँचें।';
+                errEl.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i><span>लॉगिन करें</span>';
+            }
+        };
+
+        window.handleLogout = async function() {
+            if (!auth) return;
+            try {
+                await signOut(auth);
+                showToast('आप लॉगआउट हो गए हैं।', 'info');
+            } catch (err) {
+                console.error(err);
+            }
+        };
+
+        // Firebase Init with Auth State Gate
         async function initFirebase() {
             const headerName = document.getElementById('header-shop-name');
             if (headerName) headerName.textContent = shopSettings.shopName;
             refreshAllUI();
-
-            if (!firebaseConfig) {
-                setSyncStatus('offline', 'Offline Mode', 'लोकल मोड में सुरक्षित रूप से काम कर रहा है (डेटा इस फोन में सेव है)।');
-                return;
-            }
-
-            setSyncStatus('connecting', 'Connecting...', 'क्लाउड से जुड़ने की कोशिश की जा रही है...');
-
-            const timeoutId = setTimeout(() => {
-                if (!isCloudActive) {
-                    setSyncStatus('offline', 'Offline Mode', 'नेटवर्क धीमा है — अभी Offline Mode में सेव हो रहा है। ऊपर बैज पर टैप कर दोबारा कोशिश करें।');
-                }
-            }, 5000);
 
             try {
                 const app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);
 
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
                 onAuthStateChanged(auth, (user) => {
+                    const loginScreen = document.getElementById('login-screen');
                     if (user) {
-                        clearTimeout(timeoutId);
                         currentUser = user;
+                        if (loginScreen) loginScreen.classList.add('hidden');
                         setSyncStatus('live', 'Live Sync', 'सभी जुड़े हुए मोबाइल पर डेटा लाइव सिंक हो रहा है।');
                         startRealtimeListeners();
+                    } else {
+                        currentUser = null;
+                        isCloudActive = false;
+                        if (loginScreen) loginScreen.classList.remove('hidden');
+                        setSyncStatus('offline', 'Logged Out', 'कृपया लॉगिन करें।');
                     }
                 });
             } catch (err) {
-                clearTimeout(timeoutId);
-                console.warn("Firebase fallback to offline:", err);
-                setSyncStatus('offline', 'Offline Mode', 'Offline Mode सक्रिय है। डेटा इस फोन में सुरक्षित है।');
+                console.warn("Firebase init error:", err);
+                setSyncStatus('offline', 'Offline Mode', 'कनेक्शन में समस्या आई।');
             }
         }
 
